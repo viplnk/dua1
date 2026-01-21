@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Divine Supplications Collection | Quranic & Prophetic Duas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --card-bg: #121218;
+            --border-color: #1a1a2e;
+            --neon-green: #00ff9d;
+            --neon-glow: 0 0 15px rgba(0, 255, 157, 0.7), 0 0 30px rgba(0, 255, 157, 0.4);
+            --text-light: #e0e0ff;
+            --text-muted: #a0a0c0;
+            --accent-purple: #9d4edd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--neon-green), #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .category {
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            text-shadow: var(--neon-glow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title i {
+            font-size: 1.5rem;
+        }
+
+        .dua-card {
+            background: rgba(20, 20, 30, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--neon-green);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dua-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+        }
+
+        .dua-arabic {
+            font-size: 1.8rem;
+            text-align: right;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+            text-shadow: var(--neon-glow);
+            font-weight: bold;
+            direction: rtl;
+            padding: 15px;
+            background: rgba(0, 255, 157, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 157, 0.1);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            border-radius: 6px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 255, 157, 0.2);
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+
+        .copy-btn.copied {
+            background: rgba(0, 255, 157, 0.3);
+            color: white;
+        }
+
+        .dua-details {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(30, 30, 40, 0.5);
+            border-radius: 8px;
+        }
+
+        .detail-title {
+            color: var(--accent-purple);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefits {
+            background: rgba(157, 78, 221, 0.1);
+            border-left: 3px solid var(--accent-purple);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .benefits-title {
+            color: var(--accent-purple);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefits-list {
+            padding-left: 20px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .dua-arabic {
+                font-size: 1.5rem;
+                line-height: 1.6;
+            }
+            
+            .category {
+                padding: 20px 15px;
+            }
+            
+            .copy-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Divine Supplications Collection</h1>
+            <p class="subtitle">Quranic & Prophetic Duas for Honor, Provision, and Spiritual Excellence</p>
+        </div>
+
+        <!-- Category 1: Quranic Duas -->
+        <div class="category">
+            <h2 class="category-title"><i class="fas fa-book-quran"></i> Quranic Duas</h2>
+            
+            <!-- Dua 1 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua1')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua1">
+                    رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Rabbanā ātinā fid-dunyā ḥasanatan wa fil-ākhirati ḥasanatan wa qinā 'adhāban-nār.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"Our Lord, give us good in this world and good in the Hereafter, and protect us from the torment of the Fire."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Surah Al-Baqarah (2:201)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Comprehensive prayer for success in both worlds</li>
+                            <li>Protection from Hellfire</li>
+                            <li>Balances worldly and spiritual needs</li>
+                            <li>Recommended to recite after every prayer</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 2 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua2')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua2">
+                    رَبِّ اشْرَحْ لِي صَدْرِي، وَيَسِّرْ لِي أَمْرِي، وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي، يَفْقَهُوا قَوْلِي
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Rabbi-shraḥ lī ṣadrī, wa yassir lī amrī, waḥlul 'uqdatam mil lisānī, yafqahū qawlī.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"My Lord, expand for me my breast, ease for me my task, and untie the knot from my tongue that they may understand my speech."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Surah Taha (20:25-28) - Dua of Prophet Musa (AS)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Relief from anxiety and stress</li>
+                            <li>Ease in difficult tasks</li>
+                            <li>Eloquence in speech</li>
+                            <li>Clarity in communication</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 3 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua3')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua3">
+                    رَبِّ اغْفِرْ لِي وَهَبْ لِي مُلْكًا لَّا يَنبَغِي لِأَحَدٍ مِّن بَعْدِي إِنَّكَ أَنتَ الْوَهَّابُ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Rabbi-ghfir lī wa hab lī mulkan lā yanbaghī li-aḥadin min ba'dī, innaka antal-wahhāb.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"My Lord, forgive me and grant me a kingdom such as will not belong to anyone after me. Indeed, You are the Bestower."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Surah Sad (38:35) - Dua of Prophet Sulaiman (AS)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Seeks forgiveness and unique provision</li>
+                            <li>Asks for authority and leadership</li>
+                            <li>Acknowledges Allah as the ultimate Bestower</li>
+                            <li>Combines spiritual and worldly requests</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 4 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua4')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua4">
+                    لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Lā ilāha illā anta subḥānaka innī kuntu minaẓ-ẓālimīn.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Surah Al-Anbiya (21:87) - Dua of Prophet Yunus (AS)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Powerful prayer for relief from distress</li>
+                            <li>Combines declaration of Tawheed with repentance</li>
+                            <li>Known as the "Dua of distress"</li>
+                            <li>Brought Prophet Yunus relief from darkness and difficulty</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 2: Last Messenger's Duas ﷺ -->
+        <div class="category">
+            <h2 class="category-title"><i class="fas fa-sun"></i> Last Messenger's Duas ﷺ</h2>
+            
+            <!-- Dua 1 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua5')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua5">
+                    اللَّهُمَّ هَبْ لِي مَجْدًا وَتَقْىً وَعِفَّةً وَغِنًى
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma hab lī majdān wa taqwā, wa 'iffatan wa ghinā.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, grant me glory (honor/dignity), piety, chastity (purity), and sufficiency (wealth that makes independent)."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Sahih Muslim (Book 48, Hadith 104)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Comprehensive prayer for honor with piety</li>
+                            <li>Seeks protection from disgraceful acts</li>
+                            <li>Requests lawful wealth and self-sufficiency</li>
+                            <li>Balances worldly honor with spiritual purity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 2 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua6')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua6">
+                    اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّذِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِيَ الَّذِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَالْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma aṣliḥ lī dīnī alladhī huwa 'iṣmatu amrī, wa aṣliḥ lī dunyāya allatī fīhā ma'āshī, wa aṣliḥ lī ākhiratī allatī fīhā ma'ādī, waj'al al-ḥayāta ziyādatan lī fī kulli khayr, wal-mawta rāḥatan lī min kulli sharr.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, rectify my religion which is the safeguard of my affairs, rectify my worldly life in which is my livelihood, rectify my Hereafter to which is my return. Make life for me an increase in every good, and make death a relief for me from every evil."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Sahih Muslim (Hadith 2721)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Complete rectification of all life affairs</li>
+                            <li>Prioritizes religion as foundation</li>
+                            <li>Seeks goodness in life and ease in death</li>
+                            <li>Comprehensive prayer for holistic success</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 3 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua7')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua7">
+                    اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma innī as'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalan.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, I ask You for beneficial knowledge, lawful provision, and accepted deeds."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Sunan Abu Dawud (Hadith 5090)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Perfect morning supplication</li>
+                            <li>Covers knowledge, provision, and deeds</li>
+                            <li>Ensures knowledge that benefits, not just information</li>
+                            <li>Requests provision that is pure and lawful</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 4 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua8')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua8">
+                    اللَّهُمَّ قَنِّعْنِي بِمَا رَزَقْتَنِي، وَبَارِكْ لِي فِيمَا أَعْطَيْتَنِي، وَاخْلُفْ عَلَى كُلِّ غَائِبَةٍ لِي بِخَيْرٍ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma qanni'nī bimā razaqtanī, wa bārik lī fīmā a'ṭaytanī, wakhluf 'alā kulli ghā'ibatin lī bikhayr.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, make me content with what You have provided me, bless me in what You have given me, and replace for me every absent thing with something good."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Sahih al-Bukhari (Hadith 6317)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Cultivates contentment and gratitude</li>
+                            <li>Seeks blessings in existing provisions</li>
+                            <li>Trusts Allah to replace losses with better</li>
+                            <li>Excellent night prayer before sleep</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 3: Duas of Other Prophets -->
+        <div class="category">
+            <h2 class="category-title"><i class="fas fa-star-and-crescent"></i> Duas of Other Prophets</h2>
+            
+            <!-- Dua 1 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua9')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua9">
+                    اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَالْعَمَلَ الَّذِي يُبَلِّغُنِي حُبَّكَ، اللَّهُمَّ اجْعَلْ حُبَّكَ أَحَبَّ إِلَيَّ مِنْ نَفْسِي، وَأَهْلِي، وَمِنَ الْمَاءِ الْبَارِدِ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma innī as'aluka ḥubbaka, wa ḥubba man yuḥibbuka, wal-'amalalladhī yuballighunī ḥubbaka. Allāhumma-j'al ḥubbaka aḥabba ilayya min nafsī, wa ahli, wa minal-mā'il-bārid.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, I ask for Your love, the love of those who love You, and the action that will cause me to attain Your love. O Allah, make Your love more beloved to me than myself, my family, and cold water."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Al-Tirmidhi (Hadith 3490) - Dua of Prophet Dawud (AS)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Seeks the highest spiritual rank: Allah's love</li>
+                            <li>Requests association with righteous people</li>
+                            <li>Asks for actions that lead to divine love</li>
+                            <li>Prioritizes Allah's love over all worldly loves</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 2 (Saad bin Ubadah's Dua) -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua10')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua10">
+                    اللَّهُمَّ إِنَّهُ لَا يَأْتِي الْحَسَنَ إِلَّا مِنْ عِنْدِكَ، وَلَا يَذْهَبُ السَّيِّئَ إِلَّا إِذَا أَذِنْتَ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِكَ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma innahu lā ya'tī al-ḥasana illā min 'indika, wa lā yadhhabu as-sayyi'a illā idhā adhinta, wa lā ḥawla wa lā quwwata illā bika.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, indeed good comes only from You, and evil does not depart except by Your permission, and there is no power or strength except with You."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Dua of Saad bin Ubadah (RA)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Affirms complete reliance on Allah</li>
+                            <li>Acknowledges Allah as source of all good</li>
+                            <li>Recognizes that evil only leaves by Allah's permission</li>
+                            <li>Expresses true Tawheed and dependence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 4: Other Comprehensive Duas -->
+        <div class="category">
+            <h2 class="category-title"><i class="fas fa-hands-praying"></i> Other Comprehensive Duas</h2>
+            
+            <!-- Dua 1 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua11')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua11">
+                    اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma innī a'ūdhu bika minal-hammi wal-ḥazan, wal-'ajzi wal-kasal, wal-bukhli wal-jubn, wa ḍala'id-dayni wa ghalabati-rijāl.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, I seek refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debts and oppression by men."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Sahih al-Bukhari (6369)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Comprehensive protection from life's difficulties</li>
+                            <li>Covers emotional, physical, and financial struggles</li>
+                            <li>Protects from negative character traits</li>
+                            <li>Relief from oppression and injustice</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 2 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua12')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua12">
+                    اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma-kfinī biḥalālika 'an ḥarāmik, wa aghninī bifaḍlika 'amman siwāk.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, suffice me with Your lawful provisions against Your forbidden ones, and enrich me by Your bounty, making me independent of all besides You."</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-map-marker-alt"></i> Source</div>
+                        <p>Musnad Aḥmad (Hadith 17111)</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Protection from haram earnings</li>
+                            <li>Seeks independence from people's favor</li>
+                            <li>Requests contentment with lawful provision</li>
+                            <li>Builds reliance on Allah alone</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua 3 -->
+            <div class="dua-card">
+                <button class="copy-btn" onclick="copyDua(this, 'dua13')">
+                    <i class="far fa-copy"></i> Copy Dua
+                </button>
+                <div class="dua-arabic" id="dua13">
+                    اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ
+                </div>
+                <div class="dua-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-language"></i> Transliteration</div>
+                        <p>Allāhumma muṣarrifal-qulūb, ṣarrif qulūbanā 'alā ṭā'atik.</p>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-globe"></i> Translation</div>
+                        <p>"O Allah, Turner of the hearts, turn our hearts to Your obedience."</p>
+                    </div>
+                    <div class="benefits">
+                        <div class="benefits-title"><i class="fas fa-star"></i> Benefits</div>
+                        <ul class="benefits-list">
+                            <li>Seeks steadfastness in faith</li>
+                            <li>Asks for heart to be inclined to obedience</li>
+                            <li>Protection from deviation</li>
+                            <li>Foundation for all good deeds</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>May Allah accept our supplications and grant us honor in both worlds. آمين</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+                <i class="fas fa-lightbulb"></i> Tip: Be consistent with any one dua for 40 days with presence of heart
+            </p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Dua copied to clipboard!</div>
+
+    <script>
+        function copyDua(button, duaId) {
+            const duaText = document.getElementById(duaId).textContent;
+            const transliteration = button.parentElement.querySelector('.detail-section:nth-child(1) p').textContent;
+            const translation = button.parentElement.querySelector('.detail-section:nth-child(2) p').textContent;
+            
+            const fullText = `Dua:\n${duaText}\n\nTransliteration:\n${transliteration}\n\nTranslation:\n${translation}`;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(fullText).then(() => {
+                // Show feedback
+                button.classList.add('copied');
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                
+                // Show toast
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    button.innerHTML = '<i class="far fa-copy"></i> Copy Dua';
+                    toast.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy dua. Please try again.');
+            });
+        }
+
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const duaCards = document.querySelectorAll('.dua-card');
+            
+            duaCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
